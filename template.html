@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201f1c" media="(prefers-color-scheme: dark)">
+<meta name="description" content="八萬春的角色补丁">
+<title>八萬春的角色补丁</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f8f6f0;--paper-light:#fcfaf5;--ink:#302f2a;--muted:#756f64;
+  --line:#d9d3c7;--accent:#596554;--hover:#efede4;--focus:#596554;
+  --font:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC","PMingLiU",serif;
+}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,var(--paper-light) 0%,var(--paper) 64%);font-family:var(--font);font-size:16px;line-height:1.8}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+button:focus-visible,pre:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.hero{max-width:840px;margin:auto;text-align:center;padding:90px 32px 54px}
+.quote{font-size:14px;line-height:2.2;letter-spacing:.075em;color:var(--muted);font-weight:400;margin:0 auto 24px;max-width:630px}
+h1{margin:0;font-size:clamp(28px,5.8vw,47px);font-weight:600;letter-spacing:.09em;line-height:1.65}
+main{max-width:760px;margin:auto;padding:0 28px 84px}
+.search{height:48px;padding:0 15px;display:flex;align-items:center;gap:12px;background:transparent;border:1px solid var(--line)}
+.search:focus-within{border-color:var(--focus);outline:1px solid var(--focus);outline-offset:1px}
+.search svg{color:var(--muted);flex-shrink:0}
+.search input{flex:1;width:100%;min-width:0;border:0;outline:0!important;background:transparent;font-size:16px;letter-spacing:.025em}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.clear{padding:6px;color:var(--muted);border:0;background:transparent;font-size:14px}
+.clear[hidden]{display:none}
+.index-head{display:flex;justify-content:space-between;align-items:center;margin:42px 0 12px;color:var(--muted);font-size:13px;letter-spacing:.03em}
+.index-head h2{font-size:13px;font-weight:400;letter-spacing:.12em;margin:0}
+.entry{border-top:1px solid var(--line)}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.entry[hidden]{display:none}
+.entry-head{display:flex;align-items:center;gap:18px;padding:16px 0;min-height:76px}
+.toggle{display:flex;align-items:center;gap:14px;flex:1;min-width:0;border:0;background:none;text-align:left;padding:8px 4px 8px 0;font-size:19px;font-weight:500;letter-spacing:.055em}
+.toggle:hover{color:var(--accent)}
+.chevron{flex:none;color:var(--muted);transition:transform .18s ease}
+.toggle[aria-expanded=true] .chevron{transform:rotate(90deg)}
+.character{overflow-wrap:anywhere}
+.copy{flex:none;display:flex;gap:8px;align-items:center;justify-content:center;min-width:116px;min-height:42px;padding:6px 13px;border:1px solid var(--line);background:transparent;color:var(--accent);font-size:14px;letter-spacing:.035em;transition:background .15s ease,border-color .15s ease}
+.copy:hover{border-color:var(--accent);background:var(--hover)}
+.copy[data-copied=true]{border-color:var(--accent);color:var(--accent);background:var(--hover)}
+.copy svg{flex:none}
+.patch{padding:0 0 22px 30px}
+.patch[hidden]{display:none}
+.patch pre{margin:0;padding:22px 23px;border-left:1px solid var(--line);background:var(--paper-light);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-height:min(65vh,760px);overflow:auto;font-family:var(--font);font-size:15px;line-height:2;tab-size:4}
+.empty{padding:34px 4px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.empty[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){
+  .hero{padding:58px 24px 36px}
+  .quote{font-size:12.5px;letter-spacing:.035em;line-height:2.05;margin-bottom:20px;text-wrap:pretty}
+  h1{font-size:clamp(25px,6.7vw,34px);letter-spacing:.035em}
+  main{padding:0 22px 58px}
+  .search{height:46px}
+  .index-head{margin-top:31px}
+  .entry-head{gap:8px;min-height:68px;padding:13px 0}
+  .toggle{font-size:17px;gap:9px;letter-spacing:.025em}
+  .copy{min-width:99px;min-height:44px;padding:5px 9px;font-size:13px}
+  .patch{padding-left:0;padding-bottom:17px}
+  .patch pre{padding:16px 15px;font-size:14px}
+}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--paper:#201f1c;--paper-light:#282620;--ink:#eee8db;--muted:#b2aa99;--line:#4b473d;--accent:#b7c0a7;--hover:#302f28;--focus:#b7c0a7}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="quote">在我们菲薄的流年里，曾有十二只白鹭鸶飞过秋天的湖泊。</p>
+  <h1>八萬春的角色补丁</h1>
+</header>
+<main>
+  <div class="search">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.1 4.1"/></svg>
+    <input id="search" type="search" placeholder="搜索角色姓名" aria-label="搜索角色姓名" autocomplete="off" spellcheck="false">
+    <button class="clear" id="clear" type="button" hidden>清空</button>
+  </div>
+  <section aria-labelledby="index-title">
+    <div class="index-head"><h2 id="index-title">角色列表</h2><span id="count" aria-live="polite"></span></div>
+    <div id="entries"></div>
+    <div class="empty" id="empty" hidden></div>
+    <noscript><p class="empty">请启用 JavaScript，以查看并复制补丁。</p></noscript>
+  </section>
+</main>
+
+<div id="status" role="status" aria-live="polite" class="sr-only"></div>
+<script id="patch-data" type="application/json">__PATCH_DATA__</script>
+<script>
+(() => {
+'use strict';
+const data=JSON.parse(document.getElementById('patch-data').textContent);
+const entries=document.getElementById('entries'), search=document.getElementById('search'), clear=document.getElementById('clear'), count=document.getElementById('count'), empty=document.getElementById('empty'), status=document.getElementById('status');
+const icon=(name)=>{
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width',name==='chevron'?16:15);svg.setAttribute('height',name==='chevron'?16:15);svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+ const p=document.createElementNS(svg.namespaceURI,'path');
+ p.setAttribute('d',name==='chevron'?'m9 18 6-6-6-6':name==='check'?'m5 12 4 4L19 6':'M8 8h12v12H8z M16 4H4v12');
+ svg.append(p);return svg;
+};
+const normalize=s=>s.normalize('NFKC').toLocaleLowerCase('zh-CN').trim();
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function announce(s){status.textContent='';status.textContent=s;}
+async function copyText(text){
+ if(navigator.clipboard && window.isSecureContext){
+   try{await navigator.clipboard.writeText(text);return true;}catch(_){}
+ }
+ const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.left='-10000px';a.style.top='0';
+ document.body.append(a);a.select();a.setSelectionRange(0,a.value.length);
+ try{return document.execCommand('copy');}catch(_){return false;}finally{a.remove();}
+}
+const rows=data.map((item,i)=>{
+ const entry=el('article','entry'), head=el('div','entry-head');
+ const toggle=el('button','toggle'), chev=icon('chevron');chev.classList.add('chevron');
+ toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','patch-'+i);
+ toggle.append(chev,el('span','character',item.name));
+ const copy=el('button','copy');copy.type='button';copy.setAttribute('aria-label','复制 '+item.name+' 的补丁');
+ const copyLabel=el('span',null,'复制补丁');copy.append(icon('copy'),copyLabel);
+ const panel=el('div','patch');panel.id='patch-'+i;panel.hidden=true;
+ const pre=el('pre',null,item.text);pre.tabIndex=0;pre.setAttribute('aria-label',item.name+' 的补丁全文');panel.append(pre);
+ head.append(toggle,copy);entry.append(head,panel);entries.append(entry);
+ function setOpen(open){toggle.setAttribute('aria-expanded',String(open));panel.hidden=!open;}
+ toggle.addEventListener('click',()=>setOpen(panel.hidden));
+ let timer;
+ copy.addEventListener('click',async()=>{
+   if(await copyText(item.text)){
+     copy.dataset.copied='true';copy.replaceChild(icon('check'),copy.firstChild);copyLabel.textContent='已复制';announce(item.name+' 的补丁已复制。');
+     clearTimeout(timer);timer=setTimeout(()=>{delete copy.dataset.copied;copy.replaceChild(icon('copy'),copy.firstChild);copyLabel.textContent='复制补丁';},2000);
+   }else{
+     setOpen(true);pre.focus();const selection=window.getSelection();if(selection){const range=document.createRange();range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range);}
+     copyLabel.textContent='请手动复制';announce('浏览器未允许自动复制，已展开补丁。请手动复制。');
+     clearTimeout(timer);timer=setTimeout(()=>{copyLabel.textContent='复制补丁';},3500);
+   }
+ });
+ return {item,entry};
+});
+function filter(){
+ const q=normalize(search.value);let n=0;for(const row of rows){const match=normalize(row.item.name).includes(q);row.entry.hidden=!match;if(match)n++;}
+ clear.hidden=!search.value;count.textContent=q?n+' / '+data.length+' 个角色':data.length+' 个角色';
+ empty.hidden=n!==0;empty.textContent=data.length===0?'暂时没有补丁。':'没有找到匹配的角色。';
+}
+search.addEventListener('input',filter);clear.addEventListener('click',()=>{search.value='';filter();search.focus();});filter();
+})();
+</script>
+</body>
+</html>
